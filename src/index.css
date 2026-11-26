@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* Tailwind CSS v4 directive; suppress generic CSS lint warnings. */
+/* stylelint-disable at-rule-no-unknown */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-soft: var(--primary-soft);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-card: var(--card);
+    --color-sidebar: var(--sidebar);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+    --color-warning: var(--warning);
+}
+/* stylelint-enable at-rule-no-unknown */
+
+/* ==============================
+   LIGHT MODE
+================================= */
+
+:root {
+    color-scheme: light;
+
+    --background: #f7f8f7;
+    --foreground: #252b28;
+
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f1f5f2;
+
+    --primary: #568b70;
+    --primary-hover: #47765e;
+    --primary-foreground: #ffffff;
+    --primary-soft: #e5f0e8;
+
+    --secondary: #e9eeea;
+    --secondary-foreground: #45534a;
+
+    --muted: #eef1ef;
+    --muted-foreground: #87918a;
+
+    --border: #e5eae6;
+    --input: #e5eae6;
+    --ring: #78a88b;
+
+    --success: #3d9668;
+    --success-soft: #e7f4eb;
+
+    --danger: #d76c6c;
+    --danger-soft: #fbecec;
+
+    --warning: #d7a94e;
+    --warning-soft: #fbf3e2;
+
+    --chart-1: #568b70;
+    --chart-2: #78b795;
+    --chart-3: #a5cdb3;
+    --chart-4: #d7a94e;
+    --chart-5: #87918a;
+
+    --radius: 0.75rem;
+}
+
+/* ==============================
+   DARK MODE
+================================= */
+
+.dark {
+    color-scheme: dark;
+
+    --background: #191b1a;
+    --foreground: #f1f4f1;
+
+    --sidebar: #202321;
+    --card: #252826;
+    --card-hover: #2d322e;
+
+    --primary: #78b795;
+    --primary-hover: #91c8a8;
+    --primary-foreground: #17221b;
+    --primary-soft: #263b30;
+
+    --secondary: #303632;
+    --secondary-foreground: #d3ddd5;
+
+    --muted: #2b302d;
+    --muted-foreground: #929d95;
+
+    --border: #363c38;
+    --input: #363c38;
+    --ring: #78b795;
+
+    --success: #78c99a;
+    --success-soft: #263b30;
+
+    --danger: #e58a8a;
+    --danger-soft: #422b2b;
+
+    --warning: #e5bd69;
+    --warning-soft: #403723;
+
+    --chart-1: #78b795;
+    --chart-2: #568b70;
+    --chart-3: #a5cdb3;
+    --chart-4: #e5bd69;
+    --chart-5: #929d95;
+}
+
+/* ==============================
+   BASE STYLES
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: Inter, system-ui, sans-serif;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* ==============================
+   COMPONENT COLORS
+================================= */
+
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.sidebar {
+    background-color: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+.input {
+    background-color: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--input);
+    border-radius: 0.5rem;
+}
+
+.input:focus {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+.button-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.button-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==============================
+   FINANCIAL INDICATORS
+================================= */
+
+.income {
+    color: var(--success);
+    background-color: var(--success-soft);
+}
+
+.expense {
+    color: var(--danger);
+    background-color: var(--danger-soft);
+}
+
+.balance {
+    color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+/* ==============================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+}
