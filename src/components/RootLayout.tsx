@@ -1,10 +1,13 @@
 import { Outlet } from "react-router";
+import Header from "./Header";
+import Footer from "./Footer";
 
 export default function RootLayout() {
     return (
         <>
-            <h1>This is the root Layout</h1>
+            <Header />
             <Outlet />
+            <Footer />
         </>
     );
 }
