@@ -13,7 +13,7 @@ const router = createBrowserRouter([
         children: [
             { index: true, element: <LandingPage /> },
             { path: "resources", element: <ResourcesPage /> },
-            { path: "how_works", element: <WhoWorksPage /> },
+            { path: "how-it-works", element: <WhoWorksPage /> },
             { path: "login", element: <Login /> },
             { path: "register", element: <Register /> },
         ],
