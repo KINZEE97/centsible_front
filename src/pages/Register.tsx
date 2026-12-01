@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { passwordRules } from "@/lib/passwordRules";
+import { motion } from "motion/react";
 import logo from "@/assets/centsible-logo.svg";
 
 export default function Register() {
@@ -49,7 +50,13 @@ export default function Register() {
     return (
         <main className="grid min-h-screen md:grid-cols-2">
             <section className="hidden flex-col justify-center gap-5 bg-secondary p-16 md:flex">
-                <img src={logo} alt="Centsible" className="h-10 self-start" />
+                <Link to="/">
+                    <img
+                        src={logo}
+                        alt="Centsible"
+                        className="h-10 self-start"
+                    />
+                </Link>
                 <h1 className="max-w-sm text-4xl font-bold leading-tight">
                     Organize your money, cent by cent
                 </h1>
@@ -58,7 +65,11 @@ export default function Register() {
                 </p>
             </section>
 
-            <section className="flex items-center justify-center px-6 py-10">
+            <motion.section
+                className="px-6 py-10 flex items-center justify-center"
+                animate={{ opacity: [0, 1], x: [100, 0] }}
+                transition={{ duration: 0.5 }}
+            >
                 <div className="w-full max-w-sm space-y-6">
                     <img src={logo} alt="Centsible" className="h-8 md:hidden" />
 
@@ -196,7 +207,7 @@ export default function Register() {
                         </Link>
                     </p>
                 </div>
-            </section>
+            </motion.section>
         </main>
     );
 }
