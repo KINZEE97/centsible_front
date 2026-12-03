@@ -1,13 +1,18 @@
 import { useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { Link } from "react-router";
 import { Check, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { toast } from "sonner";
 import { passwordRules } from "@/lib/passwordRules";
 import { motion } from "motion/react";
 import logo from "@/assets/centsible-logo.svg";
+import { getApiError } from "@/lib/apiErrors";
+import api from "@/api/axios";
+import type { RegisterResponse } from "@/types/types";
 
 export default function Register() {
     const [name, setName] = useState("");
@@ -16,6 +21,7 @@ export default function Register() {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [confirmTouched, setConfirmTouched] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
     const passwordRef = useRef<HTMLInputElement>(null);
     const confirmRef = useRef<HTMLInputElement>(null);
@@ -32,7 +38,7 @@ export default function Register() {
         !passwordsMatch &&
         (submitted || (confirmTouched && confirmPassword.length > 0));
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         setSubmitted(true);
 
@@ -44,6 +50,34 @@ export default function Register() {
         if (!passwordsMatch) {
             confirmRef.current?.focus();
             return;
+        }
+
+        try {
+            setIsLoading(true);
+            const payload = { name, email, password };
+            const response = await api.post<RegisterResponse>(
+                "/register",
+                payload,
+            );
+
+            console.log(response);
+
+            toast.success(response.data.message);
+
+            return console.log(response.data.message);
+        } catch (error) {
+            const apiError = getApiError(error);
+
+            toast.error(apiError.message);
+            return;
+        } finally {
+            setName("");
+            setEmail("");
+            setPassword("");
+            setIsLoading(false);
+            setConfirmPassword("");
+            setSubmitted(false);
+            setConfirmTouched(false);
         }
     }
 
@@ -192,8 +226,16 @@ export default function Register() {
                             )}
                         </div>
 
-                        <Button type="submit" className="w-full">
-                            Register
+                        <Button
+                            type="submit"
+                            className="w-full"
+                            disabled={isLoading}
+                        >
+                            {isLoading ? (
+                                <Spinner className="animate-spin " />
+                            ) : (
+                                "Register"
+                            )}
                         </Button>
                     </form>
 
