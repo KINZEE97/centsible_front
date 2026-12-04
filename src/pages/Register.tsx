@@ -60,8 +60,6 @@ export default function Register() {
                 payload,
             );
 
-            console.log(response);
-
             toast.success(response.data.message);
 
             return console.log(response.data.message);

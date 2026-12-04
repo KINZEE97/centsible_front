@@ -5,10 +5,38 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import logo from "@/assets/centsible-logo.svg";
 import { motion } from "motion/react";
+import type { SubmitEvent } from "react";
+import { useAppContext } from "@/hooks/useAppContext";
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
+import { getApiError } from "@/lib/apiErrors";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const { login } = useAppContext();
+    const navigate = useNavigate();
+
+    async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setLoading(true);
+        // login logic
+        try {
+            await login(email, password);
+            navigate("/dashboard");
+        } catch (error) {
+            const apiError = getApiError(error);
+            toast.error(apiError.message);
+
+            console.error("Error logging in: ", error);
+        } finally {
+            setEmail("");
+            setPassword("");
+        }
+    }
 
     return (
         <main className="grid min-h-screen md:grid-cols-2">
@@ -43,7 +71,7 @@ export default function Login() {
                         </p>
                     </div>
 
-                    <form className="space-y-4">
+                    <form className="space-y-4" onSubmit={handleSubmit}>
                         <div className="space-y-2">
                             <Label htmlFor="email">E-mail</Label>
                             <Input
@@ -70,8 +98,16 @@ export default function Login() {
                             />
                         </div>
 
-                        <Button type="submit" className="w-full">
-                            Login
+                        <Button
+                            type="submit"
+                            className="w-full"
+                            disabled={loading}
+                        >
+                            {loading ? (
+                                <Spinner className="animate-spin" />
+                            ) : (
+                                "Login"
+                            )}
                         </Button>
                     </form>
 

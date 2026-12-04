@@ -5,6 +5,8 @@ import ResourcesPage from "./pages/ResourcesPage";
 import HowWorksPage from "./pages/HowWorksPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const router = createBrowserRouter([
     {
@@ -18,6 +20,19 @@ const router = createBrowserRouter([
     },
     { path: "login", element: <Login /> },
     { path: "register", element: <Register /> },
+    {
+        path: "dashboard",
+        children: [
+            {
+                index: true,
+                element: (
+                    <ProtectedRoute>
+                        <Dashboard />
+                    </ProtectedRoute>
+                ),
+            },
+        ],
+    },
 ]);
 
 export default router;

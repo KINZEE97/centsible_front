@@ -10,7 +10,7 @@ export interface LoginPayload {
 }
 
 export interface LoginResponse {
-    accessToken: string;
+    token: string;
 }
 
 export interface RegisterResponse {
