@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
 
 const router = createBrowserRouter([
     {
@@ -18,7 +19,19 @@ const router = createBrowserRouter([
             { path: "how-it-works", element: <HowWorksPage /> },
         ],
     },
-    { path: "login", element: <Login /> },
+    {
+        path: "login",
+        children: [
+            {
+                index: true,
+                element: (
+                    <PublicRoute>
+                        <Login />
+                    </PublicRoute>
+                ),
+            },
+        ],
+    },
     { path: "register", element: <Register /> },
     {
         path: "dashboard",
