@@ -35,6 +35,7 @@ export default function Login() {
         } finally {
             setEmail("");
             setPassword("");
+            setLoading(false);
         }
     }
 

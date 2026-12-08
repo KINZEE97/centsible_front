@@ -8,6 +8,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
+import CategoryPage from "./pages/CategoryPage";
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,19 @@ const router = createBrowserRouter([
                 element: (
                     <ProtectedRoute>
                         <Dashboard />
+                    </ProtectedRoute>
+                ),
+            },
+        ],
+    },
+    {
+        path: "category",
+        children: [
+            {
+                index: true,
+                element: (
+                    <ProtectedRoute>
+                        <CategoryPage />
                     </ProtectedRoute>
                 ),
             },
