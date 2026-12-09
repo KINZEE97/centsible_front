@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
 import CategoryPage from "./pages/CategoryPage";
+import SidebarComp from "./components/SidebarComp";
 
 const router = createBrowserRouter([
     {
@@ -40,22 +41,26 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: (
-                    <ProtectedRoute>
-                        <Dashboard />
-                    </ProtectedRoute>
+                    <SidebarComp>
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    </SidebarComp>
                 ),
             },
         ],
     },
     {
-        path: "category",
+        path: "categories",
         children: [
             {
                 index: true,
                 element: (
-                    <ProtectedRoute>
-                        <CategoryPage />
-                    </ProtectedRoute>
+                    <SidebarComp>
+                        <ProtectedRoute>
+                            <CategoryPage />
+                        </ProtectedRoute>
+                    </SidebarComp>
                 ),
             },
         ],

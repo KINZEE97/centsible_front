@@ -8,7 +8,7 @@ import AuthContextProvider from "./context/provider.tsx";
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <AuthContextProvider>
-            <div className="mx-auto w-full max-w-7xl px-6">
+            <div className="mx-auto w-full max-w-8xl px-6">
                 <App />
                 <Toaster
                     position="bottom-right"
